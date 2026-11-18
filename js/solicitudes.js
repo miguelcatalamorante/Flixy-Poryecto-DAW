@@ -135,6 +135,7 @@ function prepararBotonesAceptar() {
     const aceptar = document.querySelector('#modal-aceptar');
 
     let profesionalSeleccionado = null;
+    let confirmado = false;
 
     botones.forEach(boton => {
 
@@ -146,6 +147,7 @@ function prepararBotonesAceptar() {
             if (!profesional) return;
 
             profesionalSeleccionado = profesional;
+            confirmado = false;
 
             modalTitulo.textContent = 'Confirmar servicio';
 
@@ -172,6 +174,12 @@ function prepararBotonesAceptar() {
     aceptar.addEventListener('click', () => {
 
         if (!profesionalSeleccionado) return;
+        if (confirmado) {
+            modal.close();
+            window.location.href = 'index.html';
+            return;
+        }
+        confirmado = true;
 
         modalTitulo.textContent = '¡Servicio confirmado!';
 
@@ -182,10 +190,6 @@ function prepararBotonesAceptar() {
 
         aceptar.textContent = 'Volver a FIXLY';
 
-        // El botón ahora permite cerrar la confirmación
-        aceptar.onclick = () => {
-            window.location.href = 'index.html';
-        };
 
     });
 

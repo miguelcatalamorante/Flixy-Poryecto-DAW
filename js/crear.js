@@ -42,131 +42,38 @@ if (categoriaURL && categoriasDisponibles.includes(categoriaURL)) {
 }
 
 
-// ======================================
-// 2. MOSTRAR ERRORES
-// ======================================
-
-function setError(input, texto) {
-
-    const error = document.getElementById(input.id + '-error');
-
-    error.textContent = texto;
-
-    input.setAttribute(
-        'aria-invalid',
-        texto ? 'true' : 'false'
-    );
-
-    if (texto) {
-        input.setAttribute('aria-describedby', error.id);
-    } else {
-        input.removeAttribute('aria-describedby');
+// 2. VALIDACIONES EN TIEMPO REAL (input y blur)
+const fecha = document.querySelector('#fecha');
+fecha.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
+const campos = [
+    { input: titulo, regla: 'titulo' },
+    { input: descripcion, regla: 'descripcion' },
+    { input: presupuestoMin, regla: 'presupuestoMin' },
+    { input: presupuestoMax, regla: 'presupuestoMax' },
+    { input: ubicacion, regla: 'ubicacion' },
+    { input: fecha, regla: 'fecha' }
+];
+const validarCrear = FixlyValidacion.iniciar(form, campos);
+presupuestoMin.addEventListener('input', () => {
+    if (presupuestoMax.value) {
+       FixlyValidacion.mostrar(presupuestoMax,
+         Number(presupuestoMax.value) < Number(presupuestoMin.value)
+         ? 'El máximo debe ser igual o mayor que el mínimo.' : '');
     }
-}
-
-
-// ======================================
-// 3. VALIDACION DEL FORMULARIO
-// ======================================
-
-form.addEventListener('submit', (event) => {
-
+});
+form.addEventListener('submit', event => {
     event.preventDefault();
-
-    let valido = true;
-    message.textContent = '';
-
-    // Título
-
-    if (titulo.value.trim().length < 5) {
-        setError(titulo, 'Escribe un título de al menos 5 caracteres.');
-        valido = false;
-    } else {
-        setError(titulo, '');
-    }
-
-    // Descripción
-
-    if (descripcion.value.trim().length < 20) {
-        setError(descripcion, 'Describe el trabajo con al menos 20 caracteres.');
-        valido = false;
-    } else {
-        setError(descripcion, '');
-    }
-
-    // Presupuesto
-
-    const minimo = Number(presupuestoMin.value);
-    const maximo = Number(presupuestoMax.value);
-
-    if (presupuestoMin.value === '' || minimo < 0 ||
-        !Number.isFinite(minimo)) {
-
-        setError(presupuestoMin, 'Introduce un presupuesto mínimo válido.');
-        valido = false;
-
-    } else {
-        setError(presupuestoMin, '');
-    }
-
-    if (presupuestoMax.value === '' || maximo < minimo ||
-        maximo < 0 || !Number.isFinite(maximo)) {
-
-        setError(presupuestoMax, 'El máximo debe ser igual o mayor que el mínimo.');
-        valido = false;
-
-    } else {
-        setError(presupuestoMax, '');
-    }
-
-    // Ubicación
-
-    if (ubicacion.value.trim().length < 3) {
-        setError(ubicacion, 'Introduce la ubicación del trabajo.');
-        valido = false;
-    } else {
-        setError(ubicacion, '');
-    }
-
-    // Comprobar imágenes
-
-    if (document.getElementById('imagenes-error').textContent) {
-        valido = false;
-    }
-
-    if (!valido) {
-        message.textContent = 'Revisa los campos del formulario.';
-        form.querySelector('[aria-invalid="true"]')?.focus();
+    message.classList.remove('success');
+    if (!validarCrear() || document.querySelector('#imagenes-error').textContent) {
+        message.textContent='Revisa los campos del formulario.';
         return;
     }
-
-    // HITO 1: todavía no se publica en un servidor
-
-    message.textContent =
-        'Solicitud validada correctamente. La publicación real se implementará en un próximo hito.';
-
+    message.classList.add('success');
+    message.textContent='Solicitud validada. El envío al servidor se añadirá en el próximo hito.';
 });
-
-
-// ======================================
-// 4. LIMPIAR ERRORES AL ESCRIBIR
-// ======================================
-
-[
-    titulo,
-    descripcion,
-    presupuestoMin,
-    presupuestoMax,
-    ubicacion
-].forEach((campo) => {
-
-    campo.addEventListener('input', () => {
-        setError(campo, '');
-        message.textContent = '';
-    });
-
-});
-
+campos.forEach(({input})=>input.addEventListener('input',()=>{
+    message.textContent='';message.classList.remove('success');
+}));
 
 // ======================================
 // 5. PREVISUALIZAR IMAGENES

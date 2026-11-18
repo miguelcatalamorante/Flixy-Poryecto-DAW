@@ -1,86 +1,154 @@
 
+// ======================================
+// FIXLY - INICIO DE SESIÓN
+// HITO 2
+// ======================================
+
+// Elementos del formulario
+
 const form = document.querySelector('#login-form');
 const email = document.querySelector('#email');
 const password = document.querySelector('#password');
-const togglePassword = document.querySelector('.toggle-password');
-const message = document.querySelector('#form-message');
+const ojo = document.querySelector('.toggle-password');
+const mensaje = document.querySelector('#form-message');
+
+
+// ======================================
+// VALIDACIONES
+// ======================================
+
+const validar = FixlyValidacion.iniciar(form, [
+
+    {
+        input: email,
+        regla: 'email'
+    },
+
+    {
+        input: password,
+        regla: 'passwordLogin'
+    }
+
+]);
+
+
+// ======================================
+// MOSTRAR / OCULTAR CONTRASEÑA
+// ======================================
 
 function actualizarOjo() {
-    // Mostrar el ojo solo si hay una contraseña escrita
-    togglePassword.style.display =
-        password.value.length > 0 ? 'flex' : 'none';
+
+    ojo.style.display = password.value ? 'flex' : 'none';
+
+    if (!password.value) {
+
+        password.type = 'password';
+
+        ojo.setAttribute('aria-pressed', 'false');
+
+        ojo.setAttribute(
+            'aria-label',
+            'Mostrar contraseña'
+        );
+    }
 }
 
-// Comprobar cuando el usuario escribe
 password.addEventListener('input', actualizarOjo);
 
-// Ocultar el ojo al cargar la página si está vacío
 actualizarOjo();
 
-// Mostrar errores en los campos
-function setError(input, text) {
-    const error = document.querySelector(`#${input.id}-error`);
 
-    error.textContent = text;
-    input.setAttribute('aria-invalid', text ? 'true' : 'false');
-    input.setAttribute('aria-describedby', text ? error.id : '');
-}
+ojo.addEventListener('click', () => {
 
-// Mostrar u ocultar contraseña
-togglePassword.addEventListener('click', () => {
-    const visible = password.type === 'password';
+    const mostrar = password.type === 'password';
 
-    password.type = visible ? 'text' : 'password';
+    password.type = mostrar ? 'text' : 'password';
 
-    togglePassword.setAttribute('aria-pressed', String(visible));
-    togglePassword.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
-    togglePassword.title = visible ? 'Ocultar contraseña' : 'Mostrar contraseña';
+    ojo.setAttribute(
+        'aria-pressed',
+        String(mostrar)
+    );
+
+    ojo.setAttribute(
+        'aria-label',
+        mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
+    );
+
 });
 
-// Validar formulario al iniciar sesión
+
+// ======================================
+// INICIAR SESIÓN
+// ======================================
+
 form.addEventListener('submit', (event) => {
+
     event.preventDefault();
 
-    message.textContent = '';
+    mensaje.textContent = '';
 
-    const emailValue = email.value.trim();
-    const passwordValue = password.value;
+    mensaje.classList.remove('success');
 
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+    // 1. Validar los campos
+    if (!validar()) {
 
-    setError(
-        email,
-        !emailValue
-            ? 'Introduce tu correo electrónico.'
-            : !validEmail
-                ? 'Introduce un correo válido.'
-                : ''
-    );
+        mensaje.textContent = 'Revisa los campos marcados.';
 
-    setError(
-        password,
-        !passwordValue ? 'Introduce tu contraseña.' : ''
-    );
-
-    if (!validEmail || !passwordValue) {
         return;
     }
 
-// Navegar al Dashboard tras validar el formulario
-window.location.href = "index.html";});
+    // 2. Buscar el usuario registrado
+    const resultado = FixlyUsuarios.iniciarSesion(
+        email.value,
+        password.value
+    );
 
-// Limpiar errores al escribir
-email.addEventListener('input', () => {
-    setError(email, '');
-    message.textContent = '';
+    // 3. Comprobar credenciales
+    if (!resultado.ok) {
+
+        mensaje.textContent = resultado.mensaje;
+
+        return;
+    }
+
+    // 4. Inicio de sesión correcto
+    mensaje.classList.add('success');
+
+    mensaje.textContent = '¡Bienvenido a FIXLY!';
+
+    // 5. Acceder al Dashboard
+    window.location.href = 'index.html';
+
 });
 
-password.addEventListener('input', () => {
-    setError(password, '');
-    message.textContent = '';
+
+// ======================================
+// LIMPIAR ERRORES AL ESCRIBIR
+// ======================================
+
+[email, password].forEach(campo => {
+
+    campo.addEventListener('input', () => {
+
+        mensaje.textContent = '';
+
+        mensaje.classList.remove('success');
+
+    });
+
 });
 
-// Boton de Google
-document.querySelector('#google-login').addEventListener('click', () => {
-    message.textContent = 'El acceso con Google requiere configurar OAuth en el backend.';
-});
+
+// ======================================
+// ACCESO CON GOOGLE
+// ======================================
+
+document.querySelector('#google-login')?.addEventListener(
+    'click',
+    () => {
+
+        mensaje.textContent =
+            'El acceso con Google requiere configurar autenticación real.';
+
+    }
+);

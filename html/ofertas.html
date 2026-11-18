@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,8 +12,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/hito2.css">
     <link rel="stylesheet" href="../css/solicitudes.css">
     <script src="../js/solicitudes.js" defer></script>
+    <script src="../js/menu.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+<script src="../js/usuarioActual.js" defer></script>
 </head>
 
 <body class="dashboard-page solicitudes-page">
@@ -29,7 +34,7 @@
 
             <div class="nav-user">
                 <span class="avatar">LM</span>
-                <span class="profile-name">Lucía Martín</span>
+                
             </div>
         </nav>
     </header>
@@ -205,59 +210,59 @@
 
     </main>
 
-    <!-- VENTANA DE CONFIRMACION FIXLY -->
-    <dialog id="modal-confirmacion" class="fixly-modal">
+<!-- VENTANA DE CONFIRMACION FIXLY -->
+<dialog id="modal-confirmacion" class="fixly-modal">
 
-        <div class="modal-content">
+    <div class="modal-content">
 
-            <div class="modal-icon">
-                <span aria-hidden="true">✓</span>
+        <div class="modal-icon">
+            <span aria-hidden="true">✓</span>
+        </div>
+
+        <h2 id="modal-titulo">Confirmar servicio</h2>
+
+        <p id="modal-descripcion">
+            ¿Quieres aceptar esta oferta?
+        </p>
+
+        <div class="modal-resumen">
+
+            <div>
+                <span>Profesional</span>
+                <strong id="modal-profesional"></strong>
             </div>
 
-            <h2 id="modal-titulo">Confirmar servicio</h2>
-
-            <p id="modal-descripcion">
-                ¿Quieres aceptar esta oferta?
-            </p>
-
-            <div class="modal-resumen">
-
-                <div>
-                    <span>Profesional</span>
-                    <strong id="modal-profesional"></strong>
-                </div>
-
-                <div>
-                    <span>Servicio</span>
-                    <strong>Reparación de fontanería</strong>
-                </div>
-
-                <div class="modal-total">
-                    <span>Precio acordado</span>
-                    <strong id="modal-precio"></strong>
-                </div>
-
+            <div>
+                <span>Servicio</span>
+                <strong>Reparación de fontanería</strong>
             </div>
 
-            <div class="modal-botones">
-
-                <button type="button" id="modal-cancelar" class="modal-cancelar">
-                    Cancelar
-                </button>
-
-                <button type="button" id="modal-aceptar" class="modal-aceptar">
-                    Confirmar servicio
-                </button>
-
+            <div class="modal-total">
+                <span>Precio acordado</span>
+                <strong id="modal-precio"></strong>
             </div>
-
-            <small class="modal-aviso">
-                Demostración del Hito 1. No se realizará ningún pago ni contratación real.
-            </small>
 
         </div>
 
-    </dialog>
+        <div class="modal-botones">
+
+            <button type="button" id="modal-cancelar" class="modal-cancelar">
+                Cancelar
+            </button>
+
+            <button type="button" id="modal-aceptar" class="modal-aceptar">
+                Confirmar servicio
+            </button>
+
+        </div>
+
+        <small class="modal-aviso">
+            Demostración del Hito 1. No se realizará ningún pago ni contratación real.
+        </small>
+
+    </div>
+
+</dialog>
 
 </body>
 </html>

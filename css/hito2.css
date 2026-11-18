@@ -1,0 +1,17 @@
+/* Hito 2: menú móvil, elementos dinámicos y formularios */
+.nav-toggle { display:none; border:1px solid var(--border); color:var(--ink); background:white; border-radius:9px; width:40px; height:40px; font-size:19px; align-items:center; justify-content:center; cursor:pointer; }
+.dashboard-page .service-card[hidden] { display:none; }
+.dashboard-page .service-card:focus-visible, .nav-toggle:focus-visible {outline:3px solid #8db8ff;outline-offset:3px;}
+.crear-page .form-group input[type="date"] { width:100%; color:var(--ink); }
+.form-message.success,.crear-message.success {color:#13805a;}
+@media(max-width:599px) {
+ .dashboard-nav {position:relative; gap:10px; padding-bottom:9px;}
+ .nav-toggle {display:flex; order:2; margin-left:auto;}
+ .dashboard-nav .nav-user {order:3; margin-left:0;}
+ .dashboard-nav .nav-links {display:none; order:4; width:100%; flex-direction:column; align-items:stretch; gap:0; padding:7px 0; border-top:1px solid var(--border);}
+ .dashboard-nav .nav-links.nav-open {display:flex;}
+ .dashboard-nav .nav-links a {min-height:40px; border-bottom:0; border-radius:8px; padding:12px;}
+ .dashboard-nav .nav-links a.active {background:#eef5ff;}
+}
+
+.registro-layout .toggle-password[hidden] {display:none;}

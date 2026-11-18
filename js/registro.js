@@ -1,6 +1,7 @@
 
 // ======================================
-// FIXLY - REGISTRO JAVASCRIPT
+// FIXLY - REGISTRO DE USUARIOS
+// HITO 2
 // ======================================
 
 // Elementos del formulario
@@ -15,7 +16,7 @@ const message = document.querySelector('#form-message');
 
 
 // ======================================
-// MOSTRAR OJO SOLO CUANDO HAY TEXTO
+// MOSTRAR / OCULTAR EL OJO
 // ======================================
 
 function actualizarOjo() {
@@ -25,9 +26,15 @@ function actualizarOjo() {
     togglePassword.hidden = !tieneTexto;
 
     if (!tieneTexto) {
+
         password.type = 'password';
+
         togglePassword.setAttribute('aria-pressed', 'false');
-        togglePassword.setAttribute('aria-label', 'Mostrar contraseña');
+
+        togglePassword.setAttribute(
+            'aria-label',
+            'Mostrar contraseña'
+        );
     }
 
     actualizarIcono();
@@ -35,7 +42,7 @@ function actualizarOjo() {
 
 
 // ======================================
-// ACTUALIZAR ICONO DEL OJO
+// ACTUALIZAR ICONO
 // ======================================
 
 function actualizarIcono() {
@@ -57,7 +64,7 @@ function actualizarIcono() {
 
 
 // ======================================
-// MOSTRAR / OCULTAR CONTRASEÑA
+// EVENTO MOSTRAR CONTRASEÑA
 // ======================================
 
 togglePassword.addEventListener('click', () => {
@@ -76,21 +83,19 @@ togglePassword.addEventListener('click', () => {
         mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
     );
 
-    togglePassword.title = mostrar
-        ? 'Ocultar contraseña'
-        : 'Mostrar contraseña';
-
     actualizarIcono();
 });
 
 
 // ======================================
-// MOSTRAR ERRORES
+// MOSTRAR ERRORES PERSONALIZADOS
 // ======================================
 
 function setError(input, texto) {
 
-    const error = document.querySelector(`#${input.id}-error`);
+    const error = document.querySelector(
+        `#${input.id}-error`
+    );
 
     error.textContent = texto;
 
@@ -108,117 +113,115 @@ function setError(input, texto) {
 
 
 // ======================================
-// VALIDAR FORMULARIO
+// VALIDACIONES AVANZADAS
+// ======================================
+
+// Se ejecutan en input, blur y submit
+
+const validarRegistro = FixlyValidacion.iniciar(form, [
+
+    {
+        input: nombre,
+        regla: 'nombre'
+    },
+    {
+        input: email,
+        regla: 'email'
+    },
+    {
+        input: telefono,
+        regla: 'telefono'
+    },
+    {
+        input: password,
+        regla: 'passwordRegistro'
+    }
+
+]);
+
+
+// ======================================
+// ENVIAR FORMULARIO
 // ======================================
 
 form.addEventListener('submit', (event) => {
 
     event.preventDefault();
 
-    message.textContent = '';
     message.classList.remove('success');
 
-    const nombreValue = nombre.value.trim();
-    const emailValue = email.value.trim();
-    const telefonoValue = telefono.value.trim();
-    const passwordValue = password.value;
+    // 1. Validamos todos los campos
+    if (!validarRegistro()) {
 
-    const tipoUsuario = document.querySelector(
-        'input[name="tipoUsuario"]:checked'
-    );
-
-    let valido = true;
-
-
-    // VALIDAR NOMBRE
-
-    if (nombreValue.length < 3) {
-        setError(nombre, 'Introduce tu nombre completo.');
-        valido = false;
-    } else {
-        setError(nombre, '');
-    }
-
-
-    // VALIDAR EMAIL
-
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
-
-    if (!validEmail) {
-        setError(email, 'Introduce un correo electrónico válido.');
-        valido = false;
-    } else {
-        setError(email, '');
-    }
-
-
-    // VALIDAR TELEFONO
-
-    const telefonoLimpio = telefonoValue.replace(/[\s-]/g, '');
-
-    const validTelefono = /^(\+34)?[6789]\d{8}$/.test(telefonoLimpio);
-
-    if (!validTelefono) {
-        setError(telefono, 'Introduce un teléfono español válido.');
-        valido = false;
-    } else {
-        setError(telefono, '');
-    }
-
-
-    // VALIDAR CONTRASEÑA
-
-    if (passwordValue.length < 8) {
-        setError(password, 'La contraseña debe tener al menos 8 caracteres.');
-        valido = false;
-    } else {
-        setError(password, '');
-    }
-
-
-    // VALIDAR TIPO DE USUARIO
-
-    if (!tipoUsuario) {
-        valido = false;
-    }
-
-
-    // DETENER SI HAY ERRORES
-
-    if (!valido) {
         message.textContent = 'Revisa los campos marcados.';
+
         return;
     }
 
+    // 2. Obtenemos el tipo de usuario seleccionado
+    const tipoUsuario = form.querySelector(
+        'input[name="tipoUsuario"]:checked'
+    )?.value || 'cliente';
 
-    // FORMULARIO CORRECTO
+    // 3. Registramos el usuario
+    const resultado = FixlyUsuarios.registrar({
 
+        nombre: nombre.value,
+        email: email.value,
+        telefono: telefono.value,
+        tipoUsuario: tipoUsuario,
+        password: password.value
+
+    });
+
+    // 4. Si el correo ya existe, mostramos error
+    if (!resultado.ok) {
+
+        message.textContent = resultado.mensaje;
+
+        if (resultado.mensaje.includes('correo')) {
+
+            setError(email, resultado.mensaje);
+
+            email.focus();
+        }
+
+        return;
+    }
+
+    // 5. Cuenta registrada correctamente
     message.classList.add('success');
 
     message.textContent =
-        'Datos validados correctamente. El registro real estará disponible cuando conectemos el backend.';
+        'Cuenta creada correctamente. Ya puedes iniciar sesión.';
 
-    console.log('Tipo de usuario seleccionado:', tipoUsuario.value);
+    form.reset();
+
+    actualizarOjo();
+
+    // Redirigir al login
+    setTimeout(() => {
+
+        window.location.href = 'login.html';
+
+    }, 900);
 
 });
 
 
 // ======================================
-// LIMPIAR ERRORES AL ESCRIBIR
+// VALIDACIONES EN TIEMPO REAL
 // ======================================
 
-[nombre, email, telefono, password].forEach((campo) => {
+password.addEventListener('input', actualizarOjo);
+
+[nombre, email, telefono, password].forEach(campo => {
 
     campo.addEventListener('input', () => {
 
-        setError(campo, '');
-
         message.textContent = '';
-        message.classList.remove('success');
 
-        if (campo === password) {
-            actualizarOjo();
-        }
+        message.classList.remove('success');
 
     });
 
