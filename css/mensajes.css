@@ -529,3 +529,79 @@
         padding: 8px;
     }
 }
+/* Rediseño del centro de mensajes */
+
+.mensajes-page {
+    background: #f0f3f8;
+}
+
+.messages-main {
+    max-width: 1200px;
+}
+
+.messages-intro h1 {
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 600;
+    color: #142e4c;
+}
+
+.messages-intro > p:last-child {
+    font-size: 14px;
+}
+
+.messages-layout {
+    border-radius: 12px;
+    border: 1px solid #dce3ed;
+    box-shadow: 0 5px 25px #142e4c0a;
+}
+
+.chat-messages {
+    background-color: #eaf0f6;
+}
+
+.message-bubble {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    box-shadow: 0 2px 4px #142e4c08;
+}
+
+.message-bubble.mine {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.message-bubble p {
+    font-size: 14px;
+}
+
+.conversation-name {
+    font-size: 14px;
+}
+
+.conversation-specialty,
+.conversation-preview {
+    font-size: 12px;
+}
+
+.conversation-avatar,
+.chat-avatar {
+    width: 46px;
+    height: 46px;
+}
+
+.chat-user-info h2 {
+    font-size: 15px;
+}
+
+.chat-compose {
+    background: white;
+}
+
+.chat-compose input {
+    font-size: 14px;
+}
+
+.conversation-item.active {
+    background: #e9f1fc;
+}

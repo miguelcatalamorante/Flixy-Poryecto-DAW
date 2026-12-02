@@ -15,3 +15,15 @@
 }
 
 .registro-layout .toggle-password[hidden] {display:none;}
+/* Mensajes de error del inicio de sesión */
+
+#login-form .form-message {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+#login-form .form-message.success {
+    color: #13805a;
+}

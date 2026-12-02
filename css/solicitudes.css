@@ -937,3 +937,143 @@
     }
 }
 
+/* Rediseño de solicitudes y ofertas */
+
+.solicitudes-page {
+    background: #f0f3f8;
+    min-height: 100vh;
+}
+
+.sol-container {
+    max-width: 1100px;
+}
+
+.sol-heading h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 600;
+    color: #142e4c;
+}
+
+.sol-heading > p:last-child {
+    font-size: 14px;
+}
+
+.sol-card,
+.offer-card {
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #142e4c08;
+}
+
+.sol-detail-card {
+    padding: 28px;
+}
+
+.sol-detail-card h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.sol-detail-card > p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sol-data strong {
+    font-size: 13px;
+}
+
+.sol-data small {
+    font-size: 10px;
+}
+
+.sol-offers-summary {
+    background: #142e4c;
+}
+
+.offer-card {
+    padding: 26px;
+}
+
+.offer-person h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.offer-person p {
+    font-size: 12px;
+}
+
+.offer-person small {
+    font-size: 11px;
+}
+
+.offer-quote {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.offer-avatar {
+    width: 60px;
+    height: 60px;
+}
+
+.offer-price strong {
+    font-size: 30px;
+}
+
+@media (max-width: 599px) {
+    .offer-card,
+    .sol-detail-card {
+        padding: 18px;
+    }
+}/* Banner de solicitudes y ofertas */
+
+.sol-heading {
+    background:
+        linear-gradient(
+            90deg,
+            #142e4c 0%,
+            rgba(20, 46, 76, .95) 35%,
+            rgba(20, 46, 76, .15) 100%
+        ),
+        url("../img/banner-solicitudes.png");
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+
+    padding: 38px 30px;
+    min-height: 210px;
+    border-radius: 12px;
+    color: white;
+}
+
+.sol-heading h1 {
+    color: #ffffff;
+    max-width: 65%;
+}
+
+.sol-heading .section-eyebrow {
+    color: #bfdbfe;
+    border-color: #93c5fd;
+}
+
+.sol-heading > p:last-child {
+    color: #e2e8f0;
+    max-width: 65%;
+}
+
+@media (max-width: 599px) {
+    .sol-heading {
+        padding: 26px 20px;
+        background-position: center;
+        background-blend-mode: normal;
+    }
+
+    .sol-heading h1,
+    .sol-heading > p:last-child {
+        max-width: 100%;
+        text-shadow: 0 1px 5px #142e4c;
+    }
+}
