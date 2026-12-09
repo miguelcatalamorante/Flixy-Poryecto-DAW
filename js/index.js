@@ -60,3 +60,27 @@ document.querySelector('#ver-servicios')?.addEventListener('click',e=>{e.prevent
 document.querySelector('#notificaciones')?.addEventListener('click',()=>{window.alert('Las notificaciones estarán disponibles en próximos hitos.');});
 renderCategorias();
 renderSolicitudes();
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const hero = document.querySelector(".dashboard-hero");
+
+    if (!hero) return;
+
+    window.addEventListener("scroll", () => {
+
+        if (window.innerWidth < 600 ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            hero.style.backgroundPosition = "";
+            return;
+        }
+
+        const scroll = Math.min(window.scrollY, 300);
+        const posicion = 50 + scroll * 0.12;
+
+        hero.style.backgroundPosition =
+            `center ${posicion}%`;
+
+    }, { passive: true });
+
+});
