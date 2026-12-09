@@ -8,6 +8,8 @@
     <meta name="description" content="Encuentra profesionales de confianza en FIXLY.">
 
     <title>Inicio | FIXLY</title>
+    <link rel="stylesheet" href="../css/anuncios.css">
+<script src="../js/anuncios.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +22,7 @@
     <script src="../js/menu.js" defer></script>
     <script src="../js/usuarios.js" defer></script>
 <script src="../js/usuarioActual.js" defer></script>
+<script src="../js/cabecera.js" defer></script>
 </head>
 
 <body class="dashboard-page">
@@ -49,26 +52,76 @@
 
     <li><a href="mensajes.html">Mensajes</a></li>
 </ul>
+<section class="nav-user" aria-label="Opciones de usuario">
 
+    <button class="notification-btn"
+            id="notificaciones"
+            type="button"
+            aria-label="Notificaciones"
+            aria-expanded="false"
+            aria-controls="panel-notificaciones">
 
-            <section class="nav-user" aria-label="Opciones de usuario">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+        </svg>
 
-                <button class="notification-btn" id="notificaciones" type="button" aria-label="Notificaciones">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                        <path d="M10 21h4"/>
-                    </svg>
-                    <span class="notification-dot"></span>
-                </button>
+        <span class="notification-dot" aria-hidden="true"></span>
+    </button>
 
-<a href="login.html" class="profile-link">
-    <span class="avatar">LM</span>
-    <span class="profile-name">Lucía Martín</span>
-    <span aria-hidden="true">›</span>
-</a>
+    <button class="profile-link"
+            id="boton-perfil"
+            type="button"
+            aria-label="Opciones de mi cuenta"
+            aria-expanded="false"
+            aria-controls="panel-perfil">
 
+        <span class="avatar">?</span>
+        <span class="profile-name">Invitado</span>
+        <span aria-hidden="true">⌄</span>
+    </button>
 
-            </section>
+    <!-- Panel de notificaciones -->
+
+    <div class="nav-dropdown" id="panel-notificaciones" hidden>
+
+        <h3>Notificaciones</h3>
+
+        <p class="dropdown-subtitle">Actividad de demostración</p>
+
+        <a href="ofertas.html" class="notification-item">
+            <strong>Nuevas ofertas</strong>
+            <small>Consulta las ofertas de tu solicitud.</small>
+        </a>
+
+        <a href="mensajes.html" class="notification-item">
+            <strong>Mensaje de Daniel Ruiz</strong>
+            <small>Consulta tu conversación.</small>
+        </a>
+
+        <button type="button" id="marcar-leidas">
+            Marcar todas como leídas
+        </button>
+
+    </div>
+
+    <!-- Panel de usuario -->
+
+    <div class="nav-dropdown" id="panel-perfil" hidden>
+
+        <h3 id="perfil-nombre">Mi cuenta</h3>
+        <p id="perfil-email" class="dropdown-subtitle"></p>
+
+        <a href="detalle.html">Mis solicitudes</a>
+        <a href="mensajes.html">Mis mensajes</a>
+
+        <button type="button" id="cerrar-sesion">
+            Cerrar sesión
+        </button>
+
+    </div>
+
+</section>
 
         </nav>
 

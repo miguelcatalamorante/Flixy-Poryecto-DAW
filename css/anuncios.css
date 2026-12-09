@@ -1,0 +1,168 @@
+/* Hito 3 - tablón y contratación local */
+.anuncios-page { background: #f5f7fa; min-height: 100vh; }
+.ads-main { width: min(1120px, calc(100% - 32px)); margin: 30px auto 60px; }
+.ads-hero { padding: clamp(24px, 5vw, 48px); border-radius: 14px; background: linear-gradient(90deg, #142e4cf5 0%, #142e4cdd 55%, #142e4c55 100%), url('../img/banner-inicio.png') center / cover; color: white; }
+.ads-hero h1 { margin: 10px 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; color: white; font-weight: 650; }
+.ads-hero p { color: #e2e8f0; line-height: 1.5; margin: 0 0 12px; }
+.ads-hero p:first-child { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+.ads-note { color: #52647a; font-size: 12px; line-height: 1.6; margin: 20px 0; }
+.ads-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.ads-tabs a { color: #34445e; padding: 10px 14px; border: 1px solid #dce3ed; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; }
+.ads-tabs a[aria-current] { color: white; background: #142e4c; border-color: #142e4c; }
+.ads-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ads-card { min-width: 0; background: white; border: 1px solid #dce3ed; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px #142e4c08; }
+.ads-card-image { display: block; width: 100%; height: 148px; object-fit: cover; background: #e8eef5; }
+.ads-card-body { padding: 20px; display: grid; gap: 12px; }
+.ads-card h2 { font-size: 19px; line-height: 1.35; color: #142e4c; margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.ads-card p { margin: 0; color: #475569; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ads-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ads-tag { background: #eaf1fb; color: #193b65; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 600; }
+.ads-tag.is-accepted { background: #e4f5ed; color: #116346; }
+.ads-budget { font-size: 21px; font-weight: 700; color: #142e4c; }
+.ads-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ads-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 15px; border: 1px solid #196af4; border-radius: 8px; background: #196af4; color: white; font: 600 13px Inter, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.ads-button:hover { background: #1256ca; color: white; text-decoration: none; }
+.ads-button-light { background: white; color: #142e4c; border-color: #dce3ed; }
+.ads-button-light:hover { color: #142e4c; background: #edf2f8; }
+.ads-button:focus-visible, .ads-tabs a:focus-visible { outline: 3px solid #80afff; outline-offset: 3px; }
+.ads-empty { padding: 24px; background: white; border: 1px solid #dce3ed; border-radius: 12px; color: #475569; }
+.ads-status { color: #9f1239; font-size: 13px; margin: 0 0 12px; }
+.ads-status:empty { display: none; }
+.ads-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: 85vh; overflow: auto; padding: 28px; border: 0; border-radius: 16px; color: #142e4c; background: white; box-shadow: 0 20px 70px #0004; }
+.ads-dialog::backdrop { background: #0f172a99; backdrop-filter: blur(4px); }
+.ads-dialog h2 { margin: 10px 0; font-size: 24px; font-weight: 650; }
+.ads-dialog p { line-height: 1.6; color: #52647a; margin: 10px 0; overflow-wrap: anywhere; }
+.ads-success-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #e0f5e9; color: #13805a; font-size: 30px; margin: 0 auto 15px; }
+.ads-chat { display: grid; gap: 12px; background: white; border: 1px solid #dce3ed; border-radius: 12px; padding: 20px; }
+.ads-chat h2 { font-size: 20px; margin: 0; }
+.ads-chat-log { display: flex; flex-direction: column; gap: 10px; height: clamp(220px, 45vh, 480px); overflow: auto; background: #edf2f7; border-radius: 8px; padding: 14px; }
+.ads-bubble { align-self: flex-start; max-width: 85%; background: white; color: #142e4c; border-radius: 10px; padding: 10px 13px; font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ads-bubble.mine { align-self: flex-end; color: white; background: #196af4; }
+.ads-bubble small { display: block; font-size: 10px; margin-top: 6px; opacity: .9; }
+.ads-chat-form { display: flex; align-items: stretch; gap: 8px; }
+.ads-chat-form input { flex: 1; min-width: 0; }
+@media (min-width: 700px) { .ads-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1050px) { .ads-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ads-button:disabled { opacity: .6; cursor: not-allowed; }
+.ads-main > .ads-button, #ads-content > .ads-button { margin-top: 16px; }
+.messages-intro > [data-ads-chat] { margin-top: 12px; }
+/* Buscador de anuncios */
+
+.ads-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 10px 12px 10px 20px;
+    margin: 20px 0 26px;
+
+    background: white;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 18px #142e4c08;
+}
+
+.ads-search svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #8493a8;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.ads-search input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.ads-search button {
+    background: #196af4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ads-search button:hover {
+    background: #1555cf;
+}
+
+.ads-search:focus-within {
+    border-color: #196af4;
+}
+
+.ads-search[hidden] {
+    display: none;
+}
+
+@media (max-width: 599px) {
+    .ads-search {
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .ads-search input {
+        font-size: 12px;
+    }
+
+    .ads-search button {
+        padding: 12px;
+    }
+}/* Diferenciar los anuncios propios */
+
+.ads-card.is-own {
+    border: 2px solid #196af4;
+}
+
+.ads-owner {
+    display: inline-flex;
+    align-items: center;
+    background: #e8f0ff;
+    color: #1555cf;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}/* Gestión de citas */
+
+.ads-appointment {
+    padding: 16px;
+    margin: 15px 0;
+    background: #edf7f2;
+    border: 1px solid #cce8da;
+    border-radius: 10px;
+    color: #13734f;
+}
+
+.ads-appointment strong {
+    font-size: 14px;
+}
+
+.ads-appointment p {
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.ads-date {
+    width: 100%;
+    padding: 14px;
+    margin: 18px 0 8px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.ads-date-error {
+    color: #be123c;
+    font-size: 12px;
+}

@@ -57,7 +57,6 @@ function renderSolicitudes() {
 searchForm.addEventListener('submit', e=>{e.preventDefault();renderCategorias(searchInput.value);});
 searchInput.addEventListener('input',()=>renderCategorias(searchInput.value));
 document.querySelector('#ver-servicios')?.addEventListener('click',e=>{e.preventDefault();searchInput.value='';renderCategorias();document.querySelector('#servicios').scrollIntoView({behavior:'smooth'});});
-document.querySelector('#notificaciones')?.addEventListener('click',()=>{window.alert('Las notificaciones estarán disponibles en próximos hitos.');});
 renderCategorias();
 renderSolicitudes();
 

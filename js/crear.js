@@ -69,8 +69,7 @@ form.addEventListener('submit', event => {
         return;
     }
     message.classList.add('success');
-    message.textContent='Solicitud validada. El envío al servidor se añadirá en el próximo hito.';
-});
+window.FixlyAnuncios.publicar(form, message);});
 campos.forEach(({input})=>input.addEventListener('input',()=>{
     message.textContent='';message.classList.remove('success');
 }));

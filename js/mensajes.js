@@ -111,8 +111,9 @@ try {
             conversacion.mensajes.push(
                 ...guardados[conversacion.id].filter(m =>
                     m &&
-                    m.autor === 'cliente' &&
-                    typeof m.texto === 'string' &&
+(m.autor === 'cliente' ||
+(m.autor === 'profesional' && m.local === true)) &&   
+                 typeof m.texto === 'string' &&
                     typeof m.hora === 'string'
                 )
             );
@@ -308,13 +309,20 @@ chatForm.addEventListener('submit', (event) => {
         minute: '2-digit'
     });
 
-    conversacion.mensajes.push({
-        autor: 'cliente',
-        texto: texto,
-        hora: hora,
-        local: true
-    });
+conversacion.mensajes.push({
+    autor: 'profesional',
+    texto: 'Gracias por tu mensaje. Te confirmo la disponibilidad en breve.',
+    hora: hora,
+    local: true
+});
 
+// Guardar notificación pendiente
+const usuario = window.FixlyUsuarios.obtenerSesion();
+const clave = "fixly_notificaciones_" + (usuario?.id || "invitado");
+
+const pendientes = Number(localStorage.getItem(clave)) || 0;
+
+localStorage.setItem(clave, pendientes + 1);
     chatInput.value = '';
 
     guardarMensajes();

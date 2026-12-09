@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tablón de solicitudes de servicios de FIXLY.">
+  <title>Anuncios | FIXLY</title>
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/hito2.css">
+  <link rel="stylesheet" href="../css/anuncios.css">
+  <script src="../js/usuarios.js" defer></script>
+  <script src="../js/usuarioActual.js" defer></script>
+  <script src="../js/menu.js" defer></script>
+  <script src="../js/anuncios.js" defer></script>
+</head>
+<body class="dashboard-page anuncios-page">
+<header class="dashboard-header"><nav class="dashboard-nav" aria-label="Navegación principal">
+  <a href="index.html" class="dashboard-logo">fixly<span>.</span></a>
+  <ul class="nav-links"><li><a href="index.html">Inicio</a></li><li><a href="anuncios.html" class="active" aria-current="page">Anuncios</a></li><li><a href="anuncios.html?modo=mias">Mis solicitudes</a></li><li><a href="mensajes.html">Mensajes</a></li></ul>
+  <div class="nav-user"><a class="profile-link" href="login.html"><span class="avatar">?</span><span class="profile-name">Invitado</span></a></div>
+</nav></header>
+<main class="ads-main">
+  <section class="ads-hero" aria-labelledby="ads-title"><p>COMUNIDAD FIXLY</p><h1 id="ads-title">Encuentra solicitudes cerca de ti</h1><p id="ads-subtitle">Descubre trabajos publicados y contacta con quienes necesitan ayuda.</p><a class="ads-button ads-button-light" href="crear.html">+ Publicar solicitud</a></section>
+  <p class="ads-note">Prototipo local: anuncios y conversaciones compartidos únicamente entre cuentas de prueba de este navegador. No hay contratación ni envío a un servidor.</p>
+  <nav class="ads-tabs" aria-label="Vistas del tablón"><a href="anuncios.html" data-mode="todos">Explorar anuncios</a><a href="anuncios.html?modo=mias" data-mode="mias">Mis solicitudes</a><a href="anuncios.html?modo=trabajos" data-mode="trabajos">Mis trabajos</a><a href="anuncios.html?modo=chat" data-mode="chat">Conversaciones</a></nav>
+  <p id="ads-status" class="ads-status" role="status" aria-live="polite"></p>
+  <div class="ads-search" id="ads-search">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+    </svg>
+
+    <input
+        type="search"
+        id="buscar-anuncios"
+        placeholder="Busca por servicio, categoría o ubicación..."
+        aria-label="Buscar anuncios"
+    >
+
+    <button type="button" id="btn-buscar-anuncios">
+        Buscar
+    </button>
+
+</div>
+  <div id="ads-content"></div>
+</main>
+<dialog id="ads-dialog" class="ads-dialog" aria-labelledby="ads-dialog-title"><div id="ads-dialog-content"></div></dialog>
+</body>
+</html>
