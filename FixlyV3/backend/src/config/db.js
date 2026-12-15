@@ -18,8 +18,8 @@ function connectionOptions(env) {
   let ssl;
   if (mode === "verify-ca" || mode === "verify-identity") {
     const file = path.resolve(backend, env.DB_SSL_CA || "ca.pem");
-    if (!fs.existsSync(file)) throw new Error("Falta el certificado de la CA en " + file);
-    const ca = fs.readFileSync(file, "utf8");
+    if (!env.DB_CA_PEM && !fs.existsSync(file)) throw new Error("Falta el certificado de la CA en " + file);
+    const ca = env.DB_CA_PEM?.replace(/\\n/g, "\n") || fs.readFileSync(file, "utf8");
     const cert = new X509Certificate(ca);
     if (!cert.ca || /PRIVATE KEY/.test(ca)) throw new Error("Se requiere la CA pública de MySQL");
     // Una CA dedicada permite validar la cadena aunque el proxy use otro nombre DNS.
