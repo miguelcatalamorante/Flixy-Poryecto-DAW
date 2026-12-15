@@ -2,6 +2,14 @@
 
 **Proyecto Interdisciplinar | 2.º Desarrollo de Aplicaciones Web (DAW)**
 
+## Proyecto 3 · Fixly V3
+
+La [aplicación multiusuario](FixlyV3/) usa Node.js, Express y MySQL. Consulta la [guía de instalación local](FixlyV3/README.md) para probar cuentas, anuncios, ofertas, mensajes y soporte. Si ya tienes la base de la V2, empieza por los scripts 03 y 04.
+
+La versión estática del Proyecto 2 se mantiene en la raíz para GitHub Pages.
+
+## Proyecto 2 · Interfaz web
+
 FIXLY es una plataforma web diseñada para conectar a personas que necesitan contratar servicios con profesionales de su zona.
 
 La idea surge de simplificar la búsqueda de profesionales para tareas cotidianas, como reparaciones domésticas, instalaciones, limpieza o mudanzas. En lugar de contactar individualmente con diferentes empresas, el usuario puede publicar una solicitud, recibir propuestas y comparar las opciones disponibles desde un mismo lugar.

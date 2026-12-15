@@ -1,0 +1,17 @@
+✔ Seis categorías (87.062539ms)
+✔ Solicitudes únicas y recuentos coherentes con cada detalle (76.446637ms)
+✔ Importe exacto y orden ascendente (6.968361ms)
+✔ Presupuesto abierto sin ofertas (13.696944ms)
+✔ 400 y 404 (3.855714ms)
+✔ CORS para Live Server y configuración privada (7.998561ms)
+Error
+✔ 500 sin filtrar el error interno (4.929331ms)
+✔ La oferta aceptada llega a servicio y solo el finalizado tiene reseña en el seed (5.893517ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 608.511659

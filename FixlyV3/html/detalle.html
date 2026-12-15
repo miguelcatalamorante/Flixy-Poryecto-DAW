@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Fixly</title><script>
+ const q=new URLSearchParams(location.search);
+ const page='detalle';
+ const mode=({mias:'mias',trabajos:'trabajos',chat:'mensajes'})[q.get('modo')];
+ location.replace('/html/index.html#'+(mode||page)+'/'+encodeURIComponent(q.get(page==='crear'?'categoria':'id')||''));
+ </script>

@@ -1,0 +1,5 @@
+[ { 'VERSION()': '8.4.13', 'COUNT(*)': 15 } ]
+Fixly en http://127.0.0.1:3000
+OK registro, anuncio compartido, mensajes entre dos sesiones
+OK oferta, aceptación, trabajo, cierre y valoración
+OK login, persistencia, soporte, permisos privados y rechazo de cambio de estado
