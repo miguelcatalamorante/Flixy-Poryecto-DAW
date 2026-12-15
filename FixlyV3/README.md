@@ -1,24 +1,65 @@
-# Fixly V3 · Prueba local multiusuario
+# Fixly V3 · Guía de instalación y pruebas
 
-Esta versión utiliza Express para servir la web y la API desde el mismo origen. Conserva la V2 para la entrega de lectura. La V3 añade escritura a la misma base, así que los cambios en solicitudes también serán visibles desde la V2. Si quieres aislar las pruebas, haz primero una exportación con Workbench. No se incluye ninguna contraseña.
+[Volver al proyecto](../README.md) · [Scripts SQL](database/) · [Pruebas de API](backend/test.js)
 
-## Actualización desde FixlyV2 en Linux
+Express sirve la web y la API en [127.0.0.1:3000](http://127.0.0.1:3000/). Para compartir anuncios, las cuentas deben conectarse al mismo servidor. La guía está pensada para Linux con MySQL local.
 
-1. Detén el servidor anterior con Ctrl+C. Abre FixlyV3 en VS Code. No pegues la carpeta encima de la anterior.
-2. En MySQL Workbench, abre tu conexión administradora local. Si ya tienes fixly_p3_v2, omite schema.sql y seed.sql. Solo en una instalación desde cero ejecuta primero schema.sql y después seed.sql.
-3. Ejecuta database/03_actividad.sql. Añade sesiones, chats, mensajes, avisos y tickets. No elimina las seis tablas originales.
-4. Abre database/04_acceso.sql y ejecútalo entero una sola vez. Necesita MySQL 8.0.18 o superior. Guarda la contraseña generada que aparece en Result Grid. Es la clave de fixly_app_v3, distinta de las cuentas de la web. No compartas capturas de claves. Si perdiste la clave, un administrador puede ejecutar ALTER USER 'fixly_app_v3'@'localhost' IDENTIFIED BY RANDOM PASSWORD; y guardar la nueva.
-5. En una terminal interactiva del directorio FixlyV3, con Node 22 o 24, ejecuta cada línea por separado.
+## Si ya lo tienes configurado
+
+Desde la raíz del repositorio, con MySQL iniciado y `FixlyV3/backend/.env` configurado, ejecuta:
 
 ```bash
-cd backend
+cd FixlyV3/backend
+npm start
+```
+
+Abre [Fixly](http://127.0.0.1:3000/) en el navegador. Usa Ctrl+C para detener Express. No necesitas Live Server.
+
+## Primera instalación
+
+Necesitas Git, Node.js 22 o 24 con npm y MySQL Server 8.0.18 o superior. Puedes ejecutar los scripts desde MySQL Workbench con una cuenta administradora local.
+
+### 1. Obtener el código
+
+Si ya tienes el repositorio, abre la carpeta `FixlyV3/backend` en la terminal y ejecuta `npm ci`. Para una copia nueva:
+
+```bash
+git clone https://github.com/miguelcatalamorante/Flixy-Poryecto-DAW.git
+cd Flixy-Poryecto-DAW/FixlyV3/backend
 npm ci
+```
+
+### 2. Preparar MySQL
+
+| Situación | Scripts que debes ejecutar en orden |
+| --- | --- |
+| Instalación nueva | [schema.sql](database/schema.sql) → [seed.sql](database/seed.sql) → [03_actividad.sql](database/03_actividad.sql) → [04_acceso.sql](database/04_acceso.sql) |
+| Ya tienes las seis tablas de V2 con sus datos | [03_actividad.sql](database/03_actividad.sql) → [04_acceso.sql](database/04_acceso.sql) |
+| Ya tienes las once tablas y el usuario de V3 | Pasa a la configuración de la conexión. |
+
+V2 y V3 comparten la base `fixly_p3_v2`. Exporta una copia antes de probar cambios si quieres conservar el estado inicial. No repitas la carga de datos.
+
+Ejecuta `04_acceso.sql` una sola vez. Guarda en privado la contraseña generada para `fixly_app_v3` que aparece en **Result Grid**. La aplicación necesita permisos de escritura. La cuenta de lectura de V2 no los tiene.
+
+### 3. Conectar el backend
+
+En Workbench consulta la ruta local:
+
+```sql
+SELECT @@socket;
+```
+
+Desde `FixlyV3/backend`, ejecuta:
+
+```bash
 npm run configurar
 ```
 
-El asistente pide la ruta del socket que ya usabas en V2. Consulta SELECT @@socket; si no la recuerdas. Pega la clave de MySQL cuando la pida y pulsa Enter. No se mostrará al escribir. Si prefieres configurarlo a mano, copia backend/.env.example como backend/.env y completa DB_SOCKET y DB_PASSWORD entre comillas. Mantén DB_USER=fixly_app_v3. Nunca publiques .env.
+Introduce la ruta y la contraseña de MySQL. La terminal oculta la contraseña mientras la escribes. El asistente comprueba la conexión y crea `.env`. Si prefieres configurarlo manualmente, copia [.env.example](backend/.env.example) como `.env` y completa `DB_SOCKET` y `DB_PASSWORD`. No subas el archivo con tus credenciales.
 
-6. Con la base recién instalada, ejecuta por separado
+### 4. Probar y arrancar
+
+Ejecuta los comandos de uno en uno desde la misma terminal:
 
 ```bash
 npm test
@@ -26,13 +67,17 @@ npm run demo
 npm start
 ```
 
-npm test verifica las lecturas originales y espera que las solicitudes de muestra sigan intactas. La línea Error en la prueba 500 es intencionada. Si modificas esas solicitudes después, algunas pruebas pueden dejar de coincidir. No vuelvas a cargar el seed para corregirlas.
+- **npm test** ejecuta ocho pruebas sobre los datos iniciales. Una simula un fallo HTTP 500. Comprueba el recuento final. Si modificas las solicitudes de ejemplo, algunos resultados esperados pueden cambiar.
+- **npm run demo** es opcional. Activa las cuentas de prueba que aún no tienen clave y muestra sus contraseñas una sola vez. Guárdalas en privado.
+- **npm start** inicia el servidor. Abre [la web local](http://127.0.0.1:3000/) o consulta [las solicitudes en JSON](http://127.0.0.1:3000/api/solicitudes).
 
-npm run demo activa solo las cuentas de ejemplo que todavía no tienen contraseña. Genera claves distintas y las muestra una sola vez. Guárdalas en privado. Clara (clara@example.org) es cliente, Eva (eva@example.org) es profesional y Núria (nuria@example.org) atiende soporte como administradora. Ningún formulario público permite registrarse como administrador. En los arranques posteriores basta npm start desde backend.
+## Prueba con tres perfiles
 
-7. Entra por http://127.0.0.1:3000/ en todas las ventanas. No uses Live Server, GitHub Pages ni archivos abiertos con doble clic. El servidor escucha en el propio ordenador. No se ha desplegado en Internet.
-
-## Prueba de clase con dos cuentas y soporte
+| Perfil | Cuenta de ejemplo | Qué comprobar |
+| --- | --- | --- |
+| Cliente | `clara@example.org` | Publicar, aceptar una oferta, finalizar y valorar |
+| Profesional | `eva@example.org` | Buscar, contactar y enviar una propuesta |
+| Administración | `nuria@example.org` | Responder y cerrar tickets de soporte |
 
 - Abre Chrome normal y otra ventana de incógnito. Dos pestañas normales comparten la misma cookie. Para un tercer usuario usa otro perfil o Firefox.
 - Crea una cuenta cliente y otra profesional. El registro inicia sesión. Para salir pulsa tu nombre. Las cuentas antiguas del navegador no se importan. Evita reutilizar sus contraseñas.
@@ -42,6 +87,27 @@ npm run demo activa solo las cuentas de ejemplo que todavía no tienen contrase�
 - El cliente confirma el trabajo y deja una valoración. Ambas partes pueden guardar el justificante con Imprimir / PDF. Se trata de un resumen del servicio, sin pago ni factura fiscal.
 - Abre un ticket en Soporte. Entra con Núria en otro perfil, responde y cierra. El autor recibe un aviso y puede consultar la respuesta.
 - El contador de avisos, el chat abierto y los listados de inicio, anuncios y solicitudes comprueban cambios cada cuatro segundos con la pestaña visible. En otras vistas vuelve a entrar o recarga para ver novedades.
+
+## Comprobaciones de la API
+
+Con el servidor arrancado y los datos originales, abre estas rutas en el navegador.
+
+| Petición GET | Resultado esperado |
+| --- | --- |
+| [/api/categorias](http://127.0.0.1:3000/api/categorias) | Seis categorías |
+| [/api/solicitudes/1](http://127.0.0.1:3000/api/solicitudes/1) | Dos ofertas ordenadas por importe |
+| [/api/solicitudes/3](http://127.0.0.1:3000/api/solicitudes/3) | Presupuesto abierto y lista de ofertas vacía |
+| [/api/solicitudes/14](http://127.0.0.1:3000/api/solicitudes/14) | Servicio finalizado y valoración de cinco puntos |
+| [/api/solicitudes/abc](http://127.0.0.1:3000/api/solicitudes/abc) | HTTP 400 por identificador inválido |
+
+## Problemas frecuentes
+
+| Síntoma | Qué revisar |
+| --- | --- |
+| `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` en Linux | Comprueba que `DB_SOCKET` coincide con `SELECT @@socket;` y reinicia Express. |
+| `ER_ACCESS_DENIED_ERROR` | Verifica el usuario y la clave en `.env`. Si perdiste la clave, un administrador puede regenerarla con `ALTER USER 'fixly_app_v3'@'localhost' IDENTIFIED BY RANDOM PASSWORD;`. Actualiza la configuración y reinicia el servidor. |
+| `EADDRINUSE` | Detén la instancia anterior que ocupa el puerto 3000. |
+| Ambas ventanas muestran la misma cuenta | Usa perfiles de navegador distintos. Las pestañas normales comparten la cookie de sesión. |
 
 ## Alcance técnico
 
