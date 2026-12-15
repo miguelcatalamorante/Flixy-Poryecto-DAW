@@ -1,0 +1,63 @@
+MySQL aislado con TLS y base llamada railway. Prueba local, sin acceso a la instancia remota.
+El caso 500 genera Error a propósito. Los dos últimos errores de conexión prueban el rechazo de una CA incorrecta y del modo remoto sin TLS.
+
+{
+  base: 'railway',
+  solicitudes: 15,
+  ofertas: 15,
+  categorias: 6,
+  tablasVerificadas: 11,
+  cifrado: 'TLS_AES_256_GCM_SHA384'
+}
+✔ Seis categorías (57.293839ms)
+✔ Solicitudes únicas y recuentos coherentes con cada detalle (77.521384ms)
+✔ Importe exacto y orden ascendente (5.469821ms)
+✔ Presupuesto abierto sin ofertas (2.571863ms)
+✔ 400 y 404 (2.526603ms)
+✔ CORS para Live Server y configuración privada (2.879045ms)
+Error
+✔ 500 sin filtrar el error interno (2.165611ms)
+✔ La oferta aceptada llega a servicio y solo el finalizado tiene reseña en el seed (3.63321ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.030624
+EVALUACION
+{
+  base: 'railway',
+  solicitudes: 15,
+  ofertas: 15,
+  categorias: 6,
+  tablasVerificadas: 6,
+  cifrado: 'TLS_AES_256_GCM_SHA384'
+}
+✔ Seis categorías (51.96194ms)
+✔ Solicitudes únicas y recuentos coherentes con cada detalle (77.633648ms)
+✔ Importe exacto y orden ascendente (4.169507ms)
+✔ Presupuesto abierto sin ofertas (2.225831ms)
+✔ 400 y 404 (3.186107ms)
+✔ CORS para Live Server y configuración privada (3.851499ms)
+Error
+✔ 500 sin filtrar el error interno (2.74326ms)
+✔ La oferta aceptada llega a servicio y solo el finalizado tiene reseña en el seed (3.762515ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.226777
+GET sesion 200
+POST publicar 403
+GET tickets 403
+Acceso a password_hash denegado
+Error de conexión: HANDSHAKE_SSL_ERROR
+Error de conexión: Para MySQL remoto utiliza verify-ca o verify-identity
+Fixly en http://127.0.0.1:3000
+Vista de evaluación OK 390 px: inicio, categoría y detalle
+Vista de evaluación OK 1280 px: inicio, categoría y detalle

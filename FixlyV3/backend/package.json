@@ -7,7 +7,8 @@
     "test": "node --test test.js",
     "start": "node server.js",
     "demo": "node demo.js",
-    "configurar": "node configurar.js"
+    "configurar": "node configurar.js",
+    "comprobar": "node comprobar.js"
   },
   "keywords": [],
   "author": "",

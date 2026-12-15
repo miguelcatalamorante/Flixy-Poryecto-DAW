@@ -2,6 +2,12 @@
 
 Fixly conecta a personas que necesitan resolver una tarea en casa con profesionales de su zona. El cliente publica lo que necesita, compara presupuestos y elige una oferta. El profesional puede preguntar por el trabajo antes de dar un precio y seguir el encargo hasta su cierre.
 
+## Proyecto 3 · Hito 1
+
+**[Guía del profesor](FixlyV3/README.md)** · [Kanban](https://trello.com/b/RSvDoR8s/kanban-fixly) · [Registro de pruebas TLS en entorno aislado](FixlyV3/docs/pruebas-tls.txt)
+
+La base de datos de V3 está en Railway. Express se ejecuta en el equipo de evaluación y sirve la web y la API. El perfil de lectura permite explorar solicitudes con datos compartidos. Para ensayar el flujo completo de contratación se incluye una instalación local independiente.
+
 **[Abrir la demo en GitHub Pages](https://miguelcatalamorante.github.io/Flixy-Poryecto-DAW/html/login.html)** · **[Instalar Fixly V3](FixlyV3/README.md)** · **[Ver el código de V3](FixlyV3/)**
 
 | Versión | Qué puedes probar | Dónde se guardan los datos |

@@ -1,5 +1,8 @@
 // Desde la terminal local únicamente. Activa cuentas ficticias que aún no tienen clave.
 const db = require("./src/config/db");
+if (process.env.DB_READ_ONLY === "true" || process.env.NODE_ENV === "production") {
+  throw new Error("Demo desactivada para evaluación y producción");
+}
 const crypto = require("node:crypto");
 async function setup() {
   for (const email of [

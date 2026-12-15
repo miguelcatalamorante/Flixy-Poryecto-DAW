@@ -64,14 +64,17 @@ const empty = (msg) => `<div class="panel">${esc(msg)}</div>`;
 const pill = (v, own = false) =>
   `<span class="tag ${own ? "mine" : ""}">${esc(v)}</span>`;
 const pro = () => user?.rol === "profesional";
+let soloLectura = false;
 function header(session) {
+  soloLectura = session.soloLectura === true;
   user = session.usuario;
   $("header").innerHTML =
     `<nav><a class="logo" href="#inicio">fixly<span>.</span></a>
  ${link("inicio", "Inicio")}${link("anuncios", "Anuncios")}${user ? link("mias", "Mis solicitudes") + link("mensajes", "Mensajes") + link("tickets", "Soporte") : ""}
- <div class="push row">${user ? link("avisos", "Avisos (" + session.pendientes + ")", "count") + link("cuenta", user.nombre) : page === "login" ? link("registro", "Crear cuenta", "btn") : link("login", "Entrar") + link("registro", "Crear cuenta", "btn")}</div></nav>`;
+ <div class="push row">${soloLectura ? pill("Evaluación · Solo lectura", true) : user ? link("avisos", "Avisos (" + session.pendientes + ")", "count") + link("cuenta", user.nombre) : page === "login" ? link("registro", "Crear cuenta", "btn") : link("login", "Entrar") + link("registro", "Crear cuenta", "btn")}</div></nav>`;
 }
 function tabs() {
+  if (soloLectura) return "";
   return (
     '<div class="tabs">' +
     link("anuncios", "Explorar anuncios") +
@@ -150,8 +153,8 @@ async function listing(v) {
         : "Encuentra solicitudes cerca de ti";
   main.innerHTML = `<div class="hero ${home ? "start" : ""}"><div class="eyebrow">${home && user ? "Hola, " + esc(user.nombre) : "Comunidad Fixly"}</div><h1>${heading}</h1>
  <p>${mine ? "Gestiona tus anuncios y compara las propuestas." : work ? "Consulta tus ofertas y los servicios que te han asignado." : home ? "Busca profesionales o publica lo que necesitas." : "Explora encargos abiertos por categoría y municipio."}</p>
- ${link("crear", "+ Publicar solicitud", "btn")}</div>
- ${home ? '<h2>Servicios populares</h2><div class="cats">' + cats.map((c) => `<a href="#crear/${esc(c.id)}"><img alt="" src="/img/${esc(c.id === "mudanzas" ? "mudanza" : c.id)}.png">${esc(c.nombre)}</a>`).join("") + '</div><div class="row"><h2>Solicitudes de la comunidad</h2>' + link("anuncios", "Ver abiertas →", "push") + "</div>" : tabs()}
+ ${soloLectura ? "" : link("crear", "+ Publicar solicitud", "btn")}</div>
+ ${home ? '<h2>Servicios populares</h2><div class="cats">' + cats.map((c) => `<a href="${soloLectura ? "#anuncios/"+esc(c.id) : "#crear/"+esc(c.id)}"><img alt="" src="/img/${esc(c.id === "mudanzas" ? "mudanza" : c.id)}.png">${esc(c.nombre)}</a>`).join("") + '</div><div class="row"><h2>Solicitudes de la comunidad</h2>' + link("anuncios", "Ver abiertas →", "push") + "</div>" : tabs()}
  <input id="buscar" type="search" aria-label="Buscar solicitudes" placeholder="Buscar por servicio, categoría o municipio">
  <p id="total" class="muted" role="status"></p><div class="grid" id="list"></div>`;
   filterList = () => {
@@ -180,6 +183,7 @@ async function listing(v) {
               : "No hay solicitudes abiertas.",
       );
   };
+  if (soloLectura && page === "anuncios" && arg) $("#buscar").value = cats.find(c => c.id === arg)?.nombre || "";
   filterList();
   $("#buscar").oninput = filterList;
   refreshList = async () => {
@@ -291,7 +295,7 @@ async function detail() {
       "</details>";
   if (owner && open)
     html += button("cancelar", "Cancelar solicitud", "", "soft");
-  if (!user && open) html += link("login", "Entra para contactar", "btn");
+  if (!soloLectura && !user && open) html += link("login", "Entra para contactar", "btn");
   if (pro() && !owner && open && !mine)
     html +=
       button("chat", "Preguntar al cliente") +
@@ -450,6 +454,7 @@ async function render() {
     const session = await api("sesion");
     if (v !== version) return;
     header(session);
+    if (soloLectura && !["inicio","anuncios","detalle"].includes(page)) return go("inicio");
     if (
       !user &&
       !["inicio", "anuncios", "detalle", "login", "registro"].includes(page)
@@ -564,7 +569,7 @@ render();
 // Actualizar mensajes sin reemplazar el formulario que se está escribiendo.
 let polling = false;
 setInterval(async () => {
-  if (document.hidden || busy || polling) return;
+  if (soloLectura || document.hidden || busy || polling) return;
   polling = true;
   const v = version;
   try {

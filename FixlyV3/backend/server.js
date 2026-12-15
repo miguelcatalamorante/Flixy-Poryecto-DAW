@@ -4,6 +4,15 @@ const path = require("path");
 const api = require("./src/routes/api");
 const app = express();
 app.disable("x-powered-by");
+if (process.env.DB_READ_ONLY === "true") {
+  app.use("/api", (req, res, next) => {
+    if (req.method === "OPTIONS") return next();
+    if (req.method !== "GET") return res.status(403).json({error: "Modo de evaluación de solo lectura"});
+    if (req.path === "/sesion") return res.json({usuario:null, pendientes:0, soloLectura:true});
+    if (/^\/(categorias|solicitudes)(\/[^/]+)?\/?$/.test(req.path)) return next();
+    res.status(403).json({error: "Acceso limitado al catálogo"});
+  });
+}
 app.use(express.json({ limit: "24kb" }));
 app.use("/api", require("./src/routes/actividad"));
 app.use(

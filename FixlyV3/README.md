@@ -1,10 +1,40 @@
 # Fixly V3 · Guía de instalación y pruebas
 
-[Volver al proyecto](../README.md) · [Scripts SQL](database/) · [Pruebas de API](backend/test.js)
+[Volver al proyecto](../README.md) · [Scripts SQL](database/) · [Pruebas de API](backend/test.js) · [Kanban](https://trello.com/b/RSvDoR8s/kanban-fixly)
 
-Express sirve la web y la API en [127.0.0.1:3000](http://127.0.0.1:3000/). Para compartir anuncios, las cuentas deben conectarse al mismo servidor. La guía está pensada para Linux con MySQL local.
+Express sirve la web y la API en [127.0.0.1:3000](http://127.0.0.1:3000/). Para compartir anuncios, las cuentas deben conectarse al mismo servidor. Elige Railway para evaluar las lecturas o una base local para crear cuentas y simular encargos.
 
-## Si ya lo tienes configurado
+## Guía del profesor · Railway
+
+Necesitas Node.js 22 o 24 con npm, acceso a Internet y los datos de evaluación facilitados en privado. La base ya está cargada. No ejecutes scripts SQL ni la demo sobre ella.
+
+1. Descomprime la entrega o clona el repositorio. Abre la carpeta que contiene `FixlyV3`.
+2. En la terminal ejecuta `cd FixlyV3/backend` y después `npm ci`.
+3. En una copia limpia, duplica [la plantilla](backend/.env.railway.example) como `.env` dentro de `backend`. Si ya tienes un entorno personal, consérvalo en una carpeta separada.
+4. Completa `DB_HOST` con el dominio del proxy TCP, `DB_PORT` con el puerto externo y `DB_PASSWORD` con la clave de evaluación entre comillas. Mantén `fixly_eval`, `railway` y `DB_READ_ONLY=true`. Guarda la CA pública recibida en `backend/ca.pem`.
+5. Ejecuta en la misma terminal, en este orden, y detente si falla un paso.
+
+```bash
+npm run comprobar
+npm test
+npm start
+```
+
+El diagnóstico debe indicar base `railway`, seis tablas verificadas y un cifrado TLS. En la importación inicial había 15 solicitudes, 15 ofertas y 6 categorías. La suite contiene ocho pruebas y utiliza datos de referencia que pueden variar con las escrituras. La línea «Error» durante el caso 500 es intencionada. Comprueba el resumen final.
+
+Abre [Inicio](http://127.0.0.1:3000/), busca «Moncada» y entra en una ficha. Contrasta los datos con [categorías](http://127.0.0.1:3000/api/categorias), [listado](http://127.0.0.1:3000/api/solicitudes) y [detalle](http://127.0.0.1:3000/api/solicitudes/1). En evaluación, la API bloquea escrituras y datos privados. Para detener Express pulsa Ctrl+C.
+
+### Preparación del acceso por el responsable de la base
+
+- En una base **vacía** seleccionada en Workbench se puede importar [el instalador](database/FixlyV3_MySQL_Online.sql) una sola vez. Omite este paso en la instancia ya cargada.
+- Como administrador de Railway ejecuta una vez [05_profesor_lectura.sql](database/05_profesor_lectura.sql). Guarda la clave generada. Comparte en privado solo el host, el puerto externo, el usuario de evaluación, su clave y la CA pública de la instancia. Al terminar la evaluación puedes retirar ese acceso.
+- La cuenta usa `REQUIRE SSL` y solo tiene SELECT sobre cinco tablas completas y dos campos de usuarios. Utiliza datos ficticios. Mantén las claves de administración y escritura fuera de la entrega. Si una clave se expone, renuévala y actualiza el entorno antes de reiniciar.
+- Para la aplicación completa en remoto se usa una cuenta de escritura independiente (`fixly_app_v3`) con `DB_READ_ONLY=false` y TLS. El diagnóstico comprueba once tablas en ese perfil.
+- El modo `verify-ca` valida la cadena contra la CA dedicada de la instancia, sin comparar el DNS del proxy. Si el certificado cubre el nombre usado, elige `verify-identity`. Ante un error TLS revisa la CA y el destino. El backend rechaza conexiones remotas sin TLS. [Pruebas reproducidas en MySQL aislado](docs/pruebas-tls.txt).
+
+## Alternativa local · Linux y MySQL
+
+### Si ya lo tienes configurado
 
 Desde la raíz del repositorio, con MySQL iniciado y `FixlyV3/backend/.env` configurado, ejecuta:
 
@@ -15,7 +45,7 @@ npm start
 
 Abre [Fixly](http://127.0.0.1:3000/) en el navegador. Usa Ctrl+C para detener Express. No necesitas Live Server.
 
-## Primera instalación
+## Primera instalación local
 
 Necesitas Git, Node.js 22 o 24 con npm y MySQL Server 8.0.18 o superior. Puedes ejecutar los scripts desde MySQL Workbench con una cuenta administradora local.
 
