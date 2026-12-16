@@ -86,6 +86,7 @@ function tabs() {
 }
 function auth(register) {
   return `<div class="auth"><h1>${register ? "Crea tu cuenta" : "Bienvenido a Fixly"}</h1>
+ <p>Entorno de pruebas. Usa datos ficticios y una contraseña exclusiva. Las solicitudes y las ofertas son públicas.</p>
  ${form(
    register ? "registro" : "login",
    (register

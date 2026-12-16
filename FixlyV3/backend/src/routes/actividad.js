@@ -27,7 +27,22 @@ const price = (v) => {
   check(/^\d{1,7}(\.\d{1,2})?$/.test(v) && +v > 0, "Importe no válido", 400);
   return +v;
 };
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "strict",
+  secure: process.env.NODE_ENV === "production",
+};
 const attempts = new Map();
+const writes = new Map();
+setInterval(() => {
+  const cutoff = Date.now() - 60000;
+  for (const [email, times] of attempts) {
+    if (times.at(-1) <= cutoff) attempts.delete(email);
+  }
+  for (const [ip, bucket] of writes) {
+    if (bucket.start <= cutoff) writes.delete(ip);
+  }
+}, 60000).unref();
 router.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   if (
@@ -35,6 +50,21 @@ router.use((req, res, next) => {
     (!req.is("application/json") || req.get("X-Fixly") !== "1")
   )
     return res.status(403).json({ error: "Petición no permitida" });
+  if (req.method === "POST") {
+    const forwarded = process.env.RAILWAY_SERVICE_ID && req.get("X-Forwarded-For");
+    const ip = forwarded ? forwarded.split(",").at(-1).trim() : req.ip;
+    const now = Date.now();
+    let bucket = writes.get(ip);
+    if (!bucket || now - bucket.start >= 60000) {
+      bucket = { start: now, actions: 0, auth: 0 };
+      writes.set(ip, bucket);
+    }
+    const auth = /^\/(login|registro)\/?$/i.test(req.path);
+    if (++bucket.actions > 100 || (auth && ++bucket.auth > 24)) {
+      return res.set("Retry-After", "60").status(429)
+        .json({ error: "Demasiados intentos. Espera un minuto." });
+    }
+  }
   next();
 });
 // Todas las mutaciones se confirman junto con sus avisos.
@@ -166,8 +196,7 @@ for (const action of ["registro", "login"])
         uid,
       );
       res.cookie("fixly", key, {
-        httpOnly: true,
-        sameSite: "strict",
+        ...cookieOptions,
         maxAge: 604800000,
       });
     },
@@ -177,7 +206,7 @@ post(
   "/salir",
   async ({ q, res, token }) => {
     await q("DELETE FROM sesiones WHERE token=?", token);
-    res.clearCookie("fixly");
+    res.clearCookie("fixly", cookieOptions);
   },
   true,
 );
