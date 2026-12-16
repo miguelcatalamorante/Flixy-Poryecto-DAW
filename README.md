@@ -4,20 +4,27 @@ Fixly conecta a personas que necesitan resolver una tarea en casa con profesiona
 
 ## Proyecto 3 · Hito 1
 
-**[Guía del profesor](FixlyV3/README.md)** · [Kanban](https://trello.com/b/RSvDoR8s/kanban-fixly) · [Registro de pruebas TLS en entorno aislado](FixlyV3/docs/pruebas-tls.txt)
+**[Abrir Fixly V3 en Railway](https://flixy-poryecto-daw-production.up.railway.app/)** · [Guía del profesor](FixlyV3/README.md) · [Kanban](FixlyV3/docs/Kanban.md) · [Trello](https://trello.com/b/RSvDoR8s/kanban-fixly)
 
-La base de datos de V3 está en Railway. Express se ejecuta en el equipo de evaluación y sirve la web y la API. El perfil de lectura permite explorar solicitudes con datos compartidos. Para ensayar el flujo completo de contratación se incluye una instalación local independiente.
+La demo pública de lectura funciona sin registro ni instalación. Express y MySQL están alojados en Railway. El navegador solo se comunica con Express.
 
-**[Abrir la demo en GitHub Pages](https://miguelcatalamorante.github.io/Flixy-Poryecto-DAW/html/login.html)** · **[Instalar Fixly V3](FixlyV3/README.md)** · **[Ver el código de V3](FixlyV3/)**
+**Prueba rápida.** Busca «Moncada» en Anuncios, abre [Fuga bajo el fregadero](https://flixy-poryecto-daw-production.up.railway.app/html/detalle.html?id=1) y compara los importes de 48,50 € y 62,00 € con el [detalle JSON](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes/1).
+
+El 16/12/2026 se verificaron [6 categorías](https://flixy-poryecto-daw-production.up.railway.app/api/categorias) y [15 solicitudes](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes). Inicio muestra 14 porque oculta la cancelada. Anuncios muestra las 12 abiertas.
+
+## Versiones disponibles
+
+**[Proyecto 2 en GitHub Pages](https://miguelcatalamorante.github.io/Flixy-Poryecto-DAW/html/login.html)** · **[Instalar Fixly V3](FixlyV3/README.md)** · **[Ver el código de V3](FixlyV3/)**
 
 | Versión | Qué puedes probar | Dónde se guardan los datos |
 | --- | --- | --- |
 | [Proyecto 2 · Demo web](https://miguelcatalamorante.github.io/Flixy-Poryecto-DAW/html/index.html) | Navegación, formularios, filtros y diseño responsive | En el navegador, con datos de ejemplo |
-| [Proyecto 3 · Fixly V3](FixlyV3/) | Cuentas independientes, anuncios compartidos, chat, contratación y soporte | En MySQL, a través de una API de Express |
+| [Proyecto 3 · Hito 1](https://flixy-poryecto-daw-production.up.railway.app/) | Buscar solicitudes, consultar detalles y comparar ofertas | MySQL en Railway mediante la API GET |
+| [Fixly V3 · ampliación local](FixlyV3/) | Cuentas independientes, anuncios compartidos, chat, contratación y soporte | En MySQL, a través de una API de Express |
 
 > GitHub Pages publica la interfaz del Proyecto 2. Para probar V3 con varias cuentas, arranca el servidor local siguiendo la [guía de instalación](FixlyV3/README.md). Usa datos ficticios en las pruebas.
 
-## Un encargo de principio a fin
+## Un encargo de principio a fin en la versión local
 
 ![Vista de escritorio de Fixly V3 con buscador, filtros y solicitudes abiertas](FixlyV3/docs/explorar.png)
 

@@ -2,9 +2,32 @@
 
 [Volver al proyecto](../README.md) · [Scripts SQL](database/) · [Pruebas de API](backend/test.js) · [Kanban](https://trello.com/b/RSvDoR8s/kanban-fixly)
 
-Express sirve la web y la API en [127.0.0.1:3000](http://127.0.0.1:3000/). Para compartir anuncios, las cuentas deben conectarse al mismo servidor. Elige Railway para evaluar las lecturas o una base local para crear cuentas y simular encargos.
+**[Abrir Fixly V3 en Railway](https://flixy-poryecto-daw-production.up.railway.app/)** · [Ficha de Moncada](https://flixy-poryecto-daw-production.up.railway.app/html/detalle.html?id=1) · [Tablero de Trello](https://trello.com/b/RSvDoR8s/kanban-fixly)
 
-## Guía del profesor · Railway
+La demo pública del Hito 1 funciona en modo de lectura. Basta con abrir el enlace. El profesor puede consultar los anuncios y las ofertas sin instalar programas, iniciar sesión ni recibir credenciales de MySQL.
+
+1. Abre **Inicio**. La portada muestra 14 solicitudes. Pulsa **Anuncios** para ver solo las 12 abiertas.
+2. Busca **Moncada** y entra en **Fuga bajo el fregadero**. Las propuestas aparecen por importe ascendente, primero 48,50 € y después 62,00 €.
+3. Compara la ficha con el [JSON de la solicitud 1](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes/1). En la [solicitud 3](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes/3) el presupuesto está abierto y todavía no hay ofertas.
+
+## Comprobación del despliegue · 16 de diciembre de 2026
+
+| Recurso público | Resultado observado |
+| --- | --- |
+| [GET /api/categorias](https://flixy-poryecto-daw-production.up.railway.app/api/categorias) | Seis categorías |
+| [GET /api/solicitudes](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes) | 15 registros, incluidos uno en curso, uno finalizado y uno cancelado |
+| [GET /api/solicitudes/1](https://flixy-poryecto-daw-production.up.railway.app/api/solicitudes/1) | Dos propuestas para la misma solicitud |
+| [detalle.html?id=1](https://flixy-poryecto-daw-production.up.railway.app/html/detalle.html?id=1) | Abre la vista de detalle con los datos del servidor |
+
+El listado de la API conserva todos los estados. Inicio excluye las canceladas y Anuncios filtra por estado abierto. El JavaScript de V3 consume la API con `fetch` y `async/await`. El prototipo histórico del Proyecto 2 se conserva en otra carpeta del repositorio.
+
+El [Dockerfile](../Dockerfile) empaqueta el frontend y el backend. Express sirve ambos desde el mismo dominio HTTPS. El proceso comprueba la conexión antes de arrancar, escucha en `0.0.0.0` y toma el puerto de `PORT`. El perfil público usa `DB_READ_ONLY=true` y la cuenta `fixly_eval`. Railway proporciona `DB_PASSWORD` y la CA pública en `DB_CA_PEM`. MySQL se alcanza por la red interna con TLS. En el arranque se verificaron seis tablas y el cifrado TLS_AES_128_GCM_SHA256.
+
+[Seguimiento del hito sin cuenta de Trello](docs/Kanban.md) · [Pruebas automatizadas](backend/test.js) · [Registro de pruebas en entorno aislado](docs/pruebas-tls.txt)
+
+## Opcional · Ejecutar Express en el equipo con MySQL remoto
+
+Esta alternativa está destinada a quien ya tenga acceso autorizado a la base. El acceso web del primer apartado es suficiente para la evaluación pública.
 
 Necesitas Node.js 22 o 24 con npm, acceso a Internet y los datos de evaluación facilitados en privado. La base ya está cargada. No ejecutes scripts SQL ni la demo sobre ella.
 
@@ -27,7 +50,7 @@ Abre [Inicio](http://127.0.0.1:3000/), busca «Moncada» y entra en una ficha. C
 ### Preparación del acceso por el responsable de la base
 
 - En una base **vacía** seleccionada en Workbench se puede importar [el instalador](database/FixlyV3_MySQL_Online.sql) una sola vez. Omite este paso en la instancia ya cargada.
-- Como administrador de Railway ejecuta una vez [05_profesor_lectura.sql](database/05_profesor_lectura.sql). Guarda la clave generada. Comparte en privado solo el host, el puerto externo, el usuario de evaluación, su clave y la CA pública de la instancia. Al terminar la evaluación puedes retirar ese acceso.
+- Solo en una nueva instancia con el esquema railway, ejecuta una vez como administrador [05_profesor_lectura.sql](database/05_profesor_lectura.sql). Guarda la clave generada. Reserva la clave para el servicio web. Retirar esa cuenta interrumpe la demo pública.
 - La cuenta usa `REQUIRE SSL` y solo tiene SELECT sobre cinco tablas completas y dos campos de usuarios. Utiliza datos ficticios. Mantén las claves de administración y escritura fuera de la entrega. Si una clave se expone, renuévala y actualiza el entorno antes de reiniciar.
 - Para la aplicación completa en remoto se usa una cuenta de escritura independiente (`fixly_app_v3`) con `DB_READ_ONLY=false` y TLS. El diagnóstico comprueba once tablas en ese perfil.
 - El modo `verify-ca` valida la cadena contra la CA dedicada de la instancia, sin comparar el DNS del proxy. Si el certificado cubre el nombre usado, elige `verify-identity`. Ante un error TLS revisa la CA y el destino. El backend rechaza conexiones remotas sin TLS. [Pruebas reproducidas en MySQL aislado](docs/pruebas-tls.txt).
@@ -101,7 +124,7 @@ npm start
 - **npm run demo** es opcional. Activa las cuentas de prueba que aún no tienen clave y muestra sus contraseñas una sola vez. Guárdalas en privado.
 - **npm start** inicia el servidor. Abre [la web local](http://127.0.0.1:3000/) o consulta [las solicitudes en JSON](http://127.0.0.1:3000/api/solicitudes).
 
-## Prueba con tres perfiles
+## Prueba local con tres perfiles
 
 | Perfil | Cuenta de ejemplo | Qué comprobar |
 | --- | --- | --- |
@@ -143,7 +166,7 @@ Con el servidor arrancado y los datos originales, abre estas rutas en el navegad
 
 - La aplicación guarda hashes scrypt con sal individual y usa una cookie HttpOnly SameSite Strict con sesión revocable de siete días en MySQL. No implementa JWT. Es una ampliación local de Hito 1 y no certifica el Hito 2.
 - Los anuncios, ofertas y valoraciones son públicos. No escribas direcciones exactas, contraseñas ni datos privados en ellos. Los mensajes se limitan a los dos participantes. Soporte tiene acceso a los tickets, no a chats ajenos.
-- No hay pagos, envío de correo, recuperación de contraseñas, verificación de identidad, despliegue público ni calendario de citas. La administración disponible corresponde a soporte.
+- No hay pagos, envío de correo, recuperación de contraseñas, verificación de identidad ni calendario de citas. La administración disponible corresponde a soporte.
 - El navegador no lee ni migra el localStorage de V2. La ruta principal usa enlaces con # y las páginas anteriores redirigen a vistas equivalentes. Todos los datos compartidos proceden de una instancia común de MySQL.
 - La API de lectura se conserva en src/controllers/lectura.js. Las operaciones de cuenta, servicio y soporte están en backend/src/routes/actividad.js. Las modificaciones del encargo bloquean la fila en una transacción para evitar aceptaciones simultáneas y guardar los avisos junto con el cambio.
 - Evidencias en docs y pruebas.txt. El recorrido se probó en MySQL 8.4.13 con usuario de aplicación y Chromium. El entorno de prueba usó TCP local con clave pública fijada para la autenticación inicial. El asistente interactivo para el socket de Linux se debe ejecutar en el equipo de destino.

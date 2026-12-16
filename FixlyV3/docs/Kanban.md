@@ -1,29 +1,32 @@
-# Fixly · Proyecto 3
+# Fixly · Seguimiento del Proyecto 3
 
-[Tablero de Trello](https://trello.com/b/RSvDoR8s/kanban-fixly)
+[Tablero en Trello](https://trello.com/b/RSvDoR8s/kanban-fixly) · [Abrir el Hito 1](https://flixy-poryecto-daw-production.up.railway.app/) · [Guía](../README.md)
 
-## Backlog
-- Recuperación de acceso y verificación del correo.
-- Calendario de citas y administración general.
+Resumen del 16/12/2026 para consultar el avance sin acceso al espacio de trabajo de Trello.
 
-## Por hacer
-- Preparar el acceso privado de evaluación y comprobarlo en el aula.
-- Publicar Express como servicio web en una fase posterior.
-- Probar con el socket del ordenador de clase.
-- Contrastar los requisitos específicos de autenticación con la rúbrica de Hito 2.
+## Terminado · Hito 1
 
-## Desarrollo
-Sin tareas activas.
+| Tarea técnica | Evidencia |
+| --- | --- |
+| Traducir el modelo relacional a MySQL y definir claves, tipos y restricciones | [Esquema](../database/schema.sql) |
+| Cargar datos de ejemplo y comprobar relaciones | [Datos iniciales](../database/seed.sql) |
+| Separar configuración, rutas y controladores | [Pool](../backend/src/config/db.js) · [Rutas GET](../backend/src/routes/api.js) |
+| Configurar CORS y gestionar errores HTTP | [Servidor](../backend/server.js) · [Pruebas](../backend/test.js) |
+| Agrupar ofertas y consultar por identificador | [Controlador de lectura](../backend/src/controllers/lectura.js) |
+| Sustituir datos simulados y conectar listado y detalle | [Interfaz](../js/app.js) |
+| Desplegar MySQL y Express con TLS y cuenta de lectura | [Tarjeta de despliegue](https://trello.com/c/UTW3fOHY) · [Ficha pública](https://flixy-poryecto-daw-production.up.railway.app/html/detalle.html?id=1) |
 
-## Testing / Revisión
-- Validar desde perfiles separados con la instalación de aula.
+La prueba externa mostró 14 solicitudes en Inicio, 12 en Anuncios y dos ofertas en la ficha 1. La API devolvió las 15 solicitudes, incluida la cancelada.
 
-## Bloqueado
-Sin bloqueos técnicos registrados para las pruebas de lectura.
+## Terminado · Ampliación local
 
-## Terminado
-- Importar las once tablas en Railway y comprobar el acceso TLS con Workbench.
-- Incorporar el perfil de lectura y probar ambos perfiles en MySQL aislado.
-- Persistencia de cuenta y sesión, solicitudes, propuestas y servicios.
-- Mensajería por participantes, avisos, soporte y justificante.
-- Prueba de lectura y recorrido con tres perfiles en MySQL y Chromium.
+Registro y sesiones, anuncios propios, ofertas, contratación, mensajería, avisos, tickets y valoraciones. [Prueba con tres perfiles](recorrido.txt).
+
+## Revisión y entrega
+
+- Revisar la reproducción en el equipo de clase y el acceso del profesor al tablero.
+- Presentar los archivos en el aula virtual y comprobar el justificante.
+
+## Próximos hitos
+
+Revisar la rúbrica de CRUD y JWT, automatizar pruebas de escritura y preparar la defensa de la integración completa.
